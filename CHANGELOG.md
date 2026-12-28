@@ -1,5 +1,16 @@
 # Release notes
 
+## 0.1.43 — 2026-12-28
+
+Matches viewer image `gprojekt/pr-viz:0.1.43`.
+
+- Viewer: https://pr-viz.com
+- Sample map: https://pr-viz.com/d/sample
+- Image: https://hub.docker.com/r/gprojekt/pr-viz
+
+- Add accounts, settings, and reviewer skill keys (#19)
+
+
 ## 0.1.42 — 2026-11-19
 
 Matches viewer image `gprojekt/pr-viz:0.1.42`.

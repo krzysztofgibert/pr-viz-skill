@@ -126,7 +126,9 @@ docker compose up -d
 ```
 
 Then set `baseUrl` in `skills/pr-viz/host.json`, or export `PR_VIZ_BASE_URL`,
-to the address you open. Image tags and release notes are on
+to the address you open. If that host lets only reviewers publish, sign in,
+create a key in Settings → API keys, and set the env var `PR_VIZ_API_KEY`
+where the skill runs. Image tags and release notes are on
 [Docker Hub](https://hub.docker.com/r/gprojekt/pr-viz).
 
 ## Release notes
