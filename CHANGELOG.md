@@ -1,5 +1,16 @@
 # Release notes
 
+## 0.1.45 — 2026-12-28
+
+Matches viewer image `gprojekt/pr-viz:0.1.45`.
+
+- Viewer: https://pr-viz.com
+- Sample map: https://pr-viz.com/d/sample
+- Image: https://hub.docker.com/r/gprojekt/pr-viz
+
+- Remove unused npm from the runtime image so Release can pass the critical scan. (#21)
+
+
 ## 0.1.43 — 2026-12-28
 
 Matches viewer image `gprojekt/pr-viz:0.1.43`.
