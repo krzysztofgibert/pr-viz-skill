@@ -10,6 +10,7 @@
  *   PR_VIZ_BASE_URL=http://127.0.0.1:8080   (or https://pr-viz.example.com)
  *   skills/pr-viz/host.local.json           (personal viewer; wins over host.json)
  *   PR_VIZ_NO_OPEN=1                        (skip opening the system browser)
+ *   PR_VIZ_API_KEY=pvz_…                    (only when the host lets reviewers publish only)
  *
  * Requires Node.js 18+ (native fetch).
  */
@@ -44,11 +45,15 @@ try {
   process.exit(1)
 }
 
+const apiKey = String(process.env.PR_VIZ_API_KEY || '').trim()
+const headers = { 'Content-Type': 'application/json' }
+if (apiKey) headers.Authorization = `Bearer ${apiKey}`
+
 let res
 try {
   res = await fetch(`${base}/api/diagrams`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(payload),
   })
 } catch (err) {
@@ -73,9 +78,12 @@ if (url && !/^https?:\/\//i.test(url)) {
 }
 
 if (!res.ok || !url) {
+  const needsKey = res.status === 401 && !apiKey
   console.error(
-    body.error ||
-      (!url ? 'Server response is missing a valid "url" field.' : text),
+    needsKey
+      ? 'This PR Viz host lets only reviewers publish. Sign in, create a key in Settings → API keys, and set the env var PR_VIZ_API_KEY where the skill runs.'
+      : body.error ||
+          (!url ? 'Server response is missing a valid "url" field.' : text),
   )
   process.exit(1)
 }
